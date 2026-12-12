@@ -1,0 +1,22 @@
+{
+  "name": "مطعم أم هاشم",
+  "short_name": "أم هاشم",
+  "description": "الخبرة تكفي - أشهى المشويات والبروست",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#8b0000",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://ai-seek-user-image.s3.us-east-1.amazonaws.com/202612/12/5783acbe10d5430b9c4a223244a90bd7ifl0.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "https://ai-seek-user-image.s3.us-east-1.amazonaws.com/202612/12/5783acbe10d5430b9c4a223244a90bd7ifl0.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
