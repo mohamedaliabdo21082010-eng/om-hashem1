@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم أم هاشم - الخبرة تكفي</title>
+    <!-- استدعاء خط كايرو من جوجل -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- استدعاء مكتبة Tailwind CSS للتصميم السريع والاحترافي -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #111;
+            color: #fff;
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1544025162-811114bd42cc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover;
+        }
+        .gold-text {
+            color: #d4af37;
+        }
+        .gold-border {
+            border-color: #d4af37;
+        }
+        /* أنيميشن الظهور */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .menu-item {
+            background: rgba(30, 30, 30, 0.8);
+            border: 1px solid #333;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-color: #d4af37;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- شريط التنقل -->
+    <nav class="fixed w-full z-50 bg-black/90 border-b border-gray-800 backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-black gold-text">أم هاشم</a>
+            <div class="hidden md:flex space-x-6 space-x-reverse">
+                <a href="#home" class="hover:text-[#d4af37] transition">الرئيسية</a>
+                <a href="#menu" class="hover:text-[#d4af37] transition">المنيو</a>
+                <a href="#contact" class="hover:text-[#d4af37] transition">تواصل معنا</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي (Hero) -->
+    <header id="home" class="hero-bg min-h-screen flex flex-col items-center justify-center text-center pt-20 px-4">
+        <img src="https://ai-seek-user-image.s3.us-east-1.amazonaws.com/202612/12/5783acbe10d5430b9c4a223244a90bd7ifl0.jpg" alt="لوجو مطعم أم هاشم" class="w-64 h-64 md:w-80 md:h-80 object-contain rounded-full border-4 gold-border shadow-[0_0_30px_rgba(212,175,55,0.4)] mb-8 fade-in">
+        <h1 class="text-5xl md:text-7xl font-black mb-4 fade-in delay-100">مطعم <span class="gold-text">أم هاشم</span></h1>
+        <p class="text-xl md:text-2xl mb-8 text-gray-300 fade-in delay-200">الخبرة تكفي - بروست • مشويات</p>
+        <a href="#menu" class="bg-[#d4af37] text-black px-8 py-3 rounded-full font-bold text-lg hover:bg-white transition duration-300 shadow-[0_0_15px_rgba(212,175,55,0.5)] fade-in delay-300">تصفح المنيو</a>
+    </header>
+
+    <!-- قسم المنيو -->
+    <section id="menu" class="py-20 container mx-auto px-4">
+        <h2 class="text-4xl font-black text-center mb-16 gold-text fade-in">قائمة الطعام</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- المحاشي -->
+            <div class="menu-item rounded-xl p-6 fade-in">
+                <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2 gold-text">أولاً: المحاشي</h3>
+                <ul class="space-y-3">
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>ربع كيلو</span> <span>40 جنيه</span></li>
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>نصف كيلو</span> <span>80 جنيه</span></li>
+                    <li class="flex justify-between"><span>كيلو</span> <span>160 جنيه</span></li>
+                </ul>
+            </div>
+
+            <!-- الحواوشي -->
+            <div class="menu-item rounded-xl p-6 fade-in">
+                <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2 gold-text">ثانياً: الحواوشي</h3>
+                <ul class="space-y-3">
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>رغيف عادي</span> <span>25 جنيه</span></li>
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>رغيف وسط</span> <span>30 جنيه</span></li>
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>خصوصي كندوز</span> <span>50 جنيه</span></li>
+                    <li class="flex justify-between"><span>حواوشي ضاني</span> <span>60 جنيه</span></li>
+                </ul>
+            </div>
+
+            <!-- الساندوتشات -->
+            <div class="menu-item rounded-xl p-6 fade-in">
+                <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2 gold-text">ثالثاً: الساندوتشات</h3>
+                <ul class="space-y-3">
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>لحمة</span> <span>75 جنيه</span></li>
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>طرب</span> <span>65 جنيه</span></li>
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>كفتة كندوز</span> <span>35 جنيه</span></li>
+                    <li class="flex justify-between"><span>كفتة ضاني</span> <span>40 جنيه</span></li>
+                </ul>
+            </div>
+
+            <!-- طواجن اللحوم -->
+            <div class="menu-item rounded-xl p-6 fade-in">
+                <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2 gold-text">رابعاً: طواجن اللحوم</h3>
+                <p class="text-xs text-gray-400 mb-3">(الإضافات: أرز + سلطة + طحينة + خضار + خبز)</p>
+                <ul class="space-y-3">
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>طاجن صغير (كندوز/ضاني)</span> <span>60 / 70 جنيه</span></li>
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>طاجن وسط (كندوز/ضاني)</span> <span>110 / 125 جنيه</span></li>
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>طاجن كبير (كندوز/ضاني)</span> <span>165 / 175 جنيه</span></li>
+                    <li class="flex justify-between"><span>فواكه السعادة (كندوز/ضاني)</span> <span>200 / 225 جنيه</span></li>
+                </ul>
+            </div>
+
+            <!-- الفراخ والبروست -->
+            <div class="menu-item rounded-xl p-6 fade-in">
+                <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2 gold-text">الفراخ والبروست</h3>
+                <ul class="space-y-3">
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>فرخة مشوية كاملة</span> <span>350 جنيه</span></li>
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>نصف فرخة</span> <span>175 جنيه</span></li>
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>وجبة بروست 4 قطع</span> <span>255 جنيه</span></li>
+                    <li class="flex justify-between"><span>وجبة بروست عائلي 12 قطعة</span> <span>750 جنيه</span></li>
+                </ul>
+            </div>
+
+            <!-- عروض أم هاشم -->
+            <div class="menu-item rounded-xl p-6 fade-in border-[#d4af37]">
+                <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2 text-red-500">عروض صواني أم هاشم</h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="border-b border-gray-800 pb-2">رغيف لحمة بلدي + ربع طرب + نصف فرخة <br><span class="gold-text font-bold">850 جنيه</span></li>
+                    <li class="border-b border-gray-800 pb-2">نصف لحمة + نصف طرب + نصف فرخة <br><span class="gold-text font-bold">1650 جنيه</span></li>
+                    <li>كيلو لحمة + كيلو كفتة + فرخة + كيلو وربع محشي <br><span class="gold-text font-bold">2450 جنيه</span></li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer id="contact" class="bg-black py-10 border-t border-gray-800 text-center">
+        <div class="container mx-auto px-4">
+            <h3 class="text-2xl font-bold gold-text mb-4">مطعم أم هاشم</h3>
+            <p class="text-gray-400 mb-4">الخبرة تكفي - أشهى المشويات والبروست</p>
+            <p class="text-sm text-gray-600">© 2024 جميع الحقوق محفوظة لمطعم أم هاشم.</p>
+        </div>
+    </footer>
+
+    <!-- سكربت الأنيميشن عند التمرير -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const elements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            elements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+  </html>
+  
