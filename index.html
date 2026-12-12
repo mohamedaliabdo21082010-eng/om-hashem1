@@ -1,171 +1,113 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>مطعم أم هاشم - الخبرة تكفي</title>
-    <!-- استدعاء خط كايرو من جوجل -->
+    <link rel="manifest" href="manifest.json">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-    <!-- استدعاء مكتبة Tailwind CSS للتصميم السريع والاحترافي -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { brandRed: '#8b0000', brandGold: '#d4af37', brandDark: '#111' },
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
     <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #111;
-            color: #fff;
-            scroll-behavior: smooth;
-        }
-        .hero-bg {
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1544025162-811114bd42cc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover;
-        }
-        .gold-text {
-            color: #d4af37;
-        }
-        .gold-border {
-            border-color: #d4af37;
-        }
-        /* أنيميشن الظهور */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .menu-item {
-            background: rgba(30, 30, 30, 0.8);
-            border: 1px solid #333;
-            transition: transform 0.3s, border-color 0.3s;
-        }
-        .menu-item:hover {
-            transform: translateY(-5px);
-            border-color: #d4af37;
-            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.1);
-        }
+        body { font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .hidden-screen { display: none !important; }
+        /* شاشة الافتتاحية والإعلان */
+        #splash, #ad-screen { position: fixed; inset: 0; z-index: 9999; background: #111; display: flex; align-items: center; justify-content: center; }
+        #snake-game { background: #222; border: 2px solid #d4af37; }
     </style>
 </head>
-<body class="antialiased">
+<body class="bg-gray-50 dark:bg-brandDark text-gray-900 dark:text-white transition-colors duration-300">
 
-    <!-- شريط التنقل -->
-    <nav class="fixed w-full z-50 bg-black/90 border-b border-gray-800 backdrop-blur-sm">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-black gold-text">أم هاشم</a>
-            <div class="hidden md:flex space-x-6 space-x-reverse">
-                <a href="#home" class="hover:text-[#d4af37] transition">الرئيسية</a>
-                <a href="#menu" class="hover:text-[#d4af37] transition">المنيو</a>
-                <a href="#contact" class="hover:text-[#d4af37] transition">تواصل معنا</a>
+    <!-- شاشة الإعلان -->
+    <div id="ad-screen">
+        <a href="https://bio.site/mohamedali1" target="_blank" class="block w-full h-full">
+            <img src="https://ai-seek-user-image.s3.us-east-1.amazonaws.com/202612/12/1c1a757cae504555849d93ad678c96f5wfa0.jpg" alt="Ad" class="w-full h-full object-cover">
+        </a>
+        <button onclick="closeAd()" class="absolute top-5 right-5 bg-black/50 text-white p-3 rounded-full z-50">تخطي</button>
+    </div>
+
+    <!-- شاشة الافتتاحية (Splash) -->
+    <div id="splash" class="hidden-screen flex-col">
+        <img src="https://ai-seek-user-image.s3.us-east-1.amazonaws.com/202612/12/5783acbe10d5430b9c4a223244a90bd7ifl0.jpg" class="w-64 h-64 rounded-full border-4 border-brandGold animate-pulse">
+    </div>
+
+    <!-- التطبيق الرئيسي -->
+    <div id="main-app" class="hidden-screen pb-24">
+        <!-- الهيدر -->
+        <header class="sticky top-0 bg-white/90 dark:bg-black/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 z-40 p-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img src="https://ai-seek-user-image.s3.us-east-1.amazonaws.com/202612/12/5783acbe10d5430b9c4a223244a90bd7ifl0.jpg" class="w-12 h-12 rounded-full border border-brandGold">
+                <div>
+                    <h1 class="text-xl font-black text-brandRed dark:text-brandGold">أم هاشم</h1>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">الخبرة تكفي</p>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="toggleTheme()" class="p-2">🌙</button>
+                <button onclick="openCart()" class="relative p-2">
+                    🛒 <span id="cart-count" class="absolute -top-1 -right-1 bg-brandRed text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- المنيو (يتم حقن البيانات من JS) -->
+        <main class="container mx-auto p-4">
+            <div id="menu-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </main>
+
+        <!-- فيديو الطبخ في الأسفل -->
+        <div class="w-full h-48 bg-black mt-8">
+            <!-- يفضل وضع مسار فيديو حقيقي هنا -->
+            <video autoplay loop muted playsinline class="w-full h-full object-cover opacity-60">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- نافذة السلة (Modal) -->
+    <div id="cart-modal" class="hidden-screen fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-900 w-full max-w-lg rounded-xl p-6 relative">
+            <button onclick="closeCart()" class="absolute top-4 left-4 text-2xl">&times;</button>
+            <h2 class="text-2xl font-bold mb-4 border-b pb-2 text-brandGold">سلة الطلبات</h2>
+            <div id="cart-items" class="max-h-60 overflow-y-auto mb-4"></div>
+            <div class="border-t pt-4 border-gray-700">
+                <div class="flex justify-between font-bold text-xl mb-4"><span>الإجمالي:</span> <span id="cart-total">0</span> جنيه</div>
+                <button onclick="checkout()" class="w-full bg-brandRed text-white py-3 rounded-lg font-bold">تأكيد الطلب</button>
             </div>
         </div>
+    </div>
+
+    <!-- شاشة اللعبة (تظهر بعد الطلب) -->
+    <div id="game-screen" class="hidden-screen fixed inset-0 bg-brandDark z-50 flex flex-col items-center justify-center">
+        <button onclick="exitGame()" class="absolute top-5 right-5 text-white text-3xl">&times;</button>
+        <h2 class="text-3xl font-bold text-brandGold mb-4">وقت الانتظار! لعب شوية</h2>
+        <p class="text-white mb-4">النقاط: <span id="score">0</span></p>
+        <canvas id="snake-game" width="300" height="300"></canvas>
+    </div>
+
+    <!-- رسالة الإضافة (Toast) -->
+    <div id="toast" class="fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-6 py-3 rounded-full opacity-0 transition-opacity duration-300 z-50 pointer-events-none">
+        تمت الإضافة إلى السلة
+    </div>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="fixed bottom-0 w-full bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 z-40 flex justify-around p-3 text-sm">
+        <button class="text-brandGold font-bold flex flex-col items-center">🏠 <span>الرئيسية</span></button>
+        <button class="text-gray-500 flex flex-col items-center">📜 <span>المنيو</span></button>
+        <button onclick="openCart()" class="text-gray-500 flex flex-col items-center">🛒 <span>السلة</span></button>
+        <button class="text-gray-500 flex flex-col items-center">⚙️ <span>الإعدادات</span></button>
     </nav>
 
-    <!-- القسم الرئيسي (Hero) -->
-    <header id="home" class="hero-bg min-h-screen flex flex-col items-center justify-center text-center pt-20 px-4">
-        <img src="https://ai-seek-user-image.s3.us-east-1.amazonaws.com/202612/12/5783acbe10d5430b9c4a223244a90bd7ifl0.jpg" alt="لوجو مطعم أم هاشم" class="w-64 h-64 md:w-80 md:h-80 object-contain rounded-full border-4 gold-border shadow-[0_0_30px_rgba(212,175,55,0.4)] mb-8 fade-in">
-        <h1 class="text-5xl md:text-7xl font-black mb-4 fade-in delay-100">مطعم <span class="gold-text">أم هاشم</span></h1>
-        <p class="text-xl md:text-2xl mb-8 text-gray-300 fade-in delay-200">الخبرة تكفي - بروست • مشويات</p>
-        <a href="#menu" class="bg-[#d4af37] text-black px-8 py-3 rounded-full font-bold text-lg hover:bg-white transition duration-300 shadow-[0_0_15px_rgba(212,175,55,0.5)] fade-in delay-300">تصفح المنيو</a>
-    </header>
-
-    <!-- قسم المنيو -->
-    <section id="menu" class="py-20 container mx-auto px-4">
-        <h2 class="text-4xl font-black text-center mb-16 gold-text fade-in">قائمة الطعام</h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            
-            <!-- المحاشي -->
-            <div class="menu-item rounded-xl p-6 fade-in">
-                <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2 gold-text">أولاً: المحاشي</h3>
-                <ul class="space-y-3">
-                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>ربع كيلو</span> <span>40 جنيه</span></li>
-                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>نصف كيلو</span> <span>80 جنيه</span></li>
-                    <li class="flex justify-between"><span>كيلو</span> <span>160 جنيه</span></li>
-                </ul>
-            </div>
-
-            <!-- الحواوشي -->
-            <div class="menu-item rounded-xl p-6 fade-in">
-                <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2 gold-text">ثانياً: الحواوشي</h3>
-                <ul class="space-y-3">
-                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>رغيف عادي</span> <span>25 جنيه</span></li>
-                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>رغيف وسط</span> <span>30 جنيه</span></li>
-                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>خصوصي كندوز</span> <span>50 جنيه</span></li>
-                    <li class="flex justify-between"><span>حواوشي ضاني</span> <span>60 جنيه</span></li>
-                </ul>
-            </div>
-
-            <!-- الساندوتشات -->
-            <div class="menu-item rounded-xl p-6 fade-in">
-                <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2 gold-text">ثالثاً: الساندوتشات</h3>
-                <ul class="space-y-3">
-                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>لحمة</span> <span>75 جنيه</span></li>
-                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>طرب</span> <span>65 جنيه</span></li>
-                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>كفتة كندوز</span> <span>35 جنيه</span></li>
-                    <li class="flex justify-between"><span>كفتة ضاني</span> <span>40 جنيه</span></li>
-                </ul>
-            </div>
-
-            <!-- طواجن اللحوم -->
-            <div class="menu-item rounded-xl p-6 fade-in">
-                <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2 gold-text">رابعاً: طواجن اللحوم</h3>
-                <p class="text-xs text-gray-400 mb-3">(الإضافات: أرز + سلطة + طحينة + خضار + خبز)</p>
-                <ul class="space-y-3">
-                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>طاجن صغير (كندوز/ضاني)</span> <span>60 / 70 جنيه</span></li>
-                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>طاجن وسط (كندوز/ضاني)</span> <span>110 / 125 جنيه</span></li>
-                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>طاجن كبير (كندوز/ضاني)</span> <span>165 / 175 جنيه</span></li>
-                    <li class="flex justify-between"><span>فواكه السعادة (كندوز/ضاني)</span> <span>200 / 225 جنيه</span></li>
-                </ul>
-            </div>
-
-            <!-- الفراخ والبروست -->
-            <div class="menu-item rounded-xl p-6 fade-in">
-                <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2 gold-text">الفراخ والبروست</h3>
-                <ul class="space-y-3">
-                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>فرخة مشوية كاملة</span> <span>350 جنيه</span></li>
-                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>نصف فرخة</span> <span>175 جنيه</span></li>
-                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>وجبة بروست 4 قطع</span> <span>255 جنيه</span></li>
-                    <li class="flex justify-between"><span>وجبة بروست عائلي 12 قطعة</span> <span>750 جنيه</span></li>
-                </ul>
-            </div>
-
-            <!-- عروض أم هاشم -->
-            <div class="menu-item rounded-xl p-6 fade-in border-[#d4af37]">
-                <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2 text-red-500">عروض صواني أم هاشم</h3>
-                <ul class="space-y-3 text-sm">
-                    <li class="border-b border-gray-800 pb-2">رغيف لحمة بلدي + ربع طرب + نصف فرخة <br><span class="gold-text font-bold">850 جنيه</span></li>
-                    <li class="border-b border-gray-800 pb-2">نصف لحمة + نصف طرب + نصف فرخة <br><span class="gold-text font-bold">1650 جنيه</span></li>
-                    <li>كيلو لحمة + كيلو كفتة + فرخة + كيلو وربع محشي <br><span class="gold-text font-bold">2450 جنيه</span></li>
-                </ul>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- الفوتر -->
-    <footer id="contact" class="bg-black py-10 border-t border-gray-800 text-center">
-        <div class="container mx-auto px-4">
-            <h3 class="text-2xl font-bold gold-text mb-4">مطعم أم هاشم</h3>
-            <p class="text-gray-400 mb-4">الخبرة تكفي - أشهى المشويات والبروست</p>
-            <p class="text-sm text-gray-600">© 2024 جميع الحقوق محفوظة لمطعم أم هاشم.</p>
-        </div>
-    </footer>
-
-    <!-- سكربت الأنيميشن عند التمرير -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const elements = document.querySelectorAll('.fade-in');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, { threshold: 0.1 });
-            
-            elements.forEach(el => observer.observe(el));
-        });
-    </script>
+    <script src="app.js"></script>
 </body>
-  </html>
-  
+</html>
